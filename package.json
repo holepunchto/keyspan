@@ -1,0 +1,35 @@
+{
+  "name": "keyspan",
+  "version": "0.0.0",
+  "description": "Derive numbered keys from a seed and share any range of them as a few small secrets",
+  "license": "Apache-2.0",
+  "author": "Holepunch Inc",
+  "type": "commonjs",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/holepunchto/keyspan.git"
+  },
+  "bugs": {
+    "url": "https://github.com/holepunchto/keyspan/issues"
+  },
+  "homepage": "https://github.com/holepunchto/keyspan#readme",
+  "files": [
+    "index.js"
+  ],
+  "scripts": {
+    "format": "prettier --write .",
+    "lint": "prettier --check .",
+    "test": "brittle test.js"
+  },
+  "dependencies": {
+    "b4a": "^1.8.0",
+    "compact-encoding": "^3.4.0",
+    "hypercore-crypto": "^3.7.0"
+  },
+  "devDependencies": {
+    "brittle": "^4.1.0",
+    "prettier": "^3.6.2",
+    "prettier-config-holepunch": "^2.0.0"
+  }
+}
