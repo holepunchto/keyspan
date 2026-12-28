@@ -1,6 +1,6 @@
 {
   "name": "keyspan",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Derive numbered keys from a seed and share any range of them as a few small secrets",
   "license": "Apache-2.0",
   "author": "Holepunch Inc",
