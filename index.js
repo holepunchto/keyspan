@@ -27,7 +27,7 @@ module.exports = class Keyspan {
   }
 
   static decode(buffer) {
-    const state = { start: 0, end: buffer.byteLength, buffer }
+    const state = { start: 0, end: buffer.byteLength, buffer: b4a.from(buffer) }
 
     const start = c.uint.decode(state)
     const end = start + c.uint.decode(state)
@@ -108,7 +108,7 @@ function find(nodes, start, bits) {
 }
 
 function derive(node, start, bits) {
-  let key = node.key
+  let key = b4a.from(node.key)
 
   for (let b = node.bits - 1; b >= bits; b--) {
     key = crypto.hash([Math.floor(start / 2 ** b) % 2 === 0 ? NS_LEFT : NS_RIGHT, key])

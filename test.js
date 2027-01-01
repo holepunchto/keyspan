@@ -125,3 +125,34 @@ test('depth is an issuer option', function (t) {
   t.exception(() => Keyspan.from(seed, { depth: 53 }))
   t.exception(() => Keyspan.from(seed, { depth: -1 }))
 })
+
+test('keys and encoding are pinned', function (t) {
+  const root = Keyspan.from(b4a.alloc(32, 1))
+
+  t.alike(
+    root.get(0),
+    b4a.from('ecf759e0ff89034ae4e6a70fac5cae657400595a0b282ebce588bf6513cbc6f6', 'hex')
+  )
+  t.alike(
+    root.get(42),
+    b4a.from('eb73613a0689fce3b24c52d41d4c8068f18fc30249e5f700f4004da8ccc4df16', 'hex')
+  )
+  t.alike(
+    root.slice(1, 4).encode(),
+    b4a.from(
+      '0103310eb3a0b7dd8648b36502188f84d344ae12f78b32713a508c5e75e9f5b8bd43a2d0d913c2d80a9d87d03a1a1c9e840b467e4967b3acb8539710492308acb77c',
+      'hex'
+    )
+  )
+})
+
+test('a span does not share memory', function (t) {
+  const root = Keyspan.from(Keyspan.seed())
+  const buffer = root.slice(0, 1001).encode()
+  const span = Keyspan.decode(buffer)
+
+  buffer.fill(0)
+  span.get(1000).fill(0)
+
+  for (const n of [0, 42, 1000]) t.alike(span.get(n), root.get(n))
+})
